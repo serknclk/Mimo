@@ -20,7 +20,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: gradle
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
@@ -28,10 +27,14 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-33" "build-tools;33.0.2" "build-tools;30.0.3"
 
+      - name: Set up Gradle 7.6.4
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '7.6.4'
+          validate-wrappers: false
+
       - name: Assemble debug APK
-        run: |
-          chmod +x ./gradlew
-          ./gradlew :app:assembleDebug --no-daemon --max-workers=2
+        run: gradle :app:assembleDebug --no-daemon --max-workers=2
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
